@@ -5,11 +5,15 @@
 @modified By：
 @version:     
 """
+import os
+
 from pyspark import SparkConf, SparkContext
 
 conf = SparkConf().setMaster('local[2]').setAppName('pyspark072201')
 sc = SparkContext(conf=conf)
-distdata = sc.textFile("file:///E:/IdeaProjects/pyspark01/pyspark201907/data/sparkdata")
+
+DATA_DIR = os.environ.get('SPARK_DATA_DIR', os.path.join(os.path.dirname(__file__), 'data'))
+distdata = sc.textFile(os.path.join(DATA_DIR, 'sparkdata'))
 
 
 def demo1():
