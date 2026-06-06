@@ -5,10 +5,15 @@
 @modified By：
 @version:     
 """
-from pyspark.sql import SparkSession
-spark = SparkSession.builder.appName("Python Spark SQL basic example")\
-    .config("spark.some.config.option", "some-value").getOrCreate()
-df = spark.read.json('file:///E:/IdeaProjects/pyspark01/pyspark201907/data/people.json')
+from pyspark201907.shared import create_spark_session
+
+DATA_PATH = 'file:///E:/IdeaProjects/pyspark01/pyspark201907/data/people.json'
+
+spark = create_spark_session(
+    "Python Spark SQL basic example",
+    config={"spark.some.config.option": "some-value"},
+)
+df = spark.read.json(DATA_PATH)
 df.createOrReplaceTempView('person')
 sqlDF = spark.sql("SELECT * FROM person")
 sqlDF.show()
