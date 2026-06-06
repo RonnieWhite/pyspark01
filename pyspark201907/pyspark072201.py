@@ -5,19 +5,18 @@
 @modified By：
 @version:     
 """
-from pyspark import SparkConf, SparkContext
+from pyspark201907.shared import create_spark_context, word_count
 
-conf = SparkConf().setMaster('local[2]').setAppName('pyspark072201')
-sc = SparkContext(conf=conf)
-distdata = sc.textFile("file:///E:/IdeaProjects/pyspark01/pyspark201907/data/sparkdata")
+DATA_PATH = "file:///E:/IdeaProjects/pyspark01/pyspark201907/data/sparkdata"
+
+sc = create_spark_context('pyspark072201')
+distdata = sc.textFile(DATA_PATH)
 
 
 def demo1():
-    map_rdd = distdata.flatMap(lambda line: line.split(' ')).map(lambda x: (x, 1)).reduceByKey(lambda x, y: x + y).map(
-        lambda x: (x[1], x[0])).sortByKey(False).map(lambda x: (x[1], x[0]))
-    # print(map_rdd.collect())
+    wc_rdd = word_count(distdata)
     # topN
-    print(map_rdd.take(2))
+    print(wc_rdd.take(2))
     sc.stop()
 
 
@@ -25,8 +24,8 @@ def demo2():
     # 求均值
     data = [1, 2, 3, 4, 5]
     dist_data = sc.parallelize(data)
-    sums = dist_data.reduce(lambda x, y: x+y)
-    avgs = sums/len(data)
+    sums = dist_data.reduce(lambda x, y: x + y)
+    avgs = sums / len(data)
     print(avgs)
 
 
